@@ -23,6 +23,8 @@ export default function ProfileMenuScreen({ navigation }) {
   const [firstName, setFirstName] = useState('');
   const [rolle, setRolle] = useState('');
   const [image, setImage] = useState(null);
+  // verificering er fx { metode: 'MitID', dato: '...' } - null hvis brugeren ikke er verificeret
+  const [verificering, setVerificering] = useState(null);
 
   // Lytter på brugeren, så navn og billede opdateres med det samme efter ændringer 
   useEffect(() => {
@@ -31,6 +33,7 @@ export default function ProfileMenuScreen({ navigation }) {
       setFirstName(data.firstName || '');
       setRolle(data.rolle || '');
       setImage(data.image || null);
+      setVerificering(data.verificering || null);
     });
     return unsubscribe;
   }, []);
@@ -49,6 +52,9 @@ export default function ProfileMenuScreen({ navigation }) {
       <ProfilePictureComponent size={100} imageUri={image} onPress={() => navigation.navigate('ProfileSetup', { fraMenu: true })} />
       <Text style={GlobalStyle.menuName}>{firstName}</Text>
       <Text style={GlobalStyle.menuRole}>{rolle}</Text>
+
+      {/* Mærket viser, at brugeren er verificeret, og med hvilken metode */}
+      {verificering && <Text style={GlobalStyle.verifiedBadge}>✓ Verificeret med {verificering.metode}</Text>}
 
       {/* Ét menupunkt pr. element i MENU */}
       {MENU.map((item) => (

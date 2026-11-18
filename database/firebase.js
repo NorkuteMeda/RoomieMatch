@@ -13,6 +13,7 @@ const firebaseConfig = {
   appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
+
 // Init kun én gang
 export const firebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
 

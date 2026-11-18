@@ -173,6 +173,16 @@ export const GlobalStyle = StyleSheet.create({
   menuItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', width: '100%', paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#eee' },
   menuItemLeft: { flexDirection: 'row', alignItems: 'center' },
   menuItemText: { fontSize: 16, marginLeft: 12 },
+
+  //VerifyScreen og MitIdScreen - verificering
+  verifyTitle: { fontSize: 22, fontWeight: 'bold', textAlign: 'center', marginTop: 12, marginBottom: 8 },
+  verifyText: { color: '#555', textAlign: 'center', marginBottom: 20 },
+  verifyNote: { color: 'gray', fontSize: 12, textAlign: 'center', marginTop: 16, marginBottom: 8 },
+  pasPreview: { width: '100%', height: 220, borderRadius: 12, marginBottom: 12 },
+  mitIdDemo: { backgroundColor: Farver.primærLys, color: Farver.primærMørk, fontSize: 12, paddingVertical: 4, paddingHorizontal: 10, borderRadius: 12, overflow: 'hidden', marginBottom: 24 },
+
+  //ProfileMenuScreen - mærket "✓ Verificeret"
+  verifiedBadge: { color: Farver.primær, fontWeight: '600', marginTop: -12, marginBottom: 20 },
 });
 
 // Profilbillede-cirklen afhænger af size, så den er en funktion i stedet for en fast style

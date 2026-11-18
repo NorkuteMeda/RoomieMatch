@@ -93,8 +93,8 @@ export default function OnboardingScreen({ navigation, route }) {
       if (fraMenu) {
         navigation.goBack();
       } else {
-        // Første gang: videre til AI-profilhjælperen, som skriver en bio ud fra svarene
-        navigation.navigate('AiBio');
+          // Første gang: videre til verificering. Derefter sender Verify videre til AI-bio.
+        navigation.navigate('Verify', { fraOnboarding: true });
       }
     } catch (e) {
       Alert.alert(e?.message || 'Noget gik galt.');

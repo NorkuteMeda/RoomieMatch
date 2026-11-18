@@ -20,6 +20,8 @@ import OnboardingScreen from './screens/OnboardingScreen';
 import AiBioScreen from './screens/AiBioScreen';
 import ProfileMenuScreen from './screens/ProfileMenuScreen';
 import BioScreen from './screens/BioScreen';
+import VerifyScreen from './screens/VerifyScreen';
+import MitIdScreen from './screens/MitIdScreen';
 
 // Importerer auth og database fra firebase-filen
 import { auth, rtdb } from './database/firebase';
@@ -62,23 +64,32 @@ function MainTabs() {
 export default function App() {
   // user er null, når ingen er logget ind
   const [user, setUser] = useState(null);
-  // profileDone: null = vi tjekker stadig, true = onboarding er udfyldt, false = ny bruger
-  const [profileDone, setProfileDone] = useState(null);
+  // startSkaerm: null = vi tjekker stadig. Ellers den skærm, brugeren skal starte på:
+  // 'ProfileSetup' (ny bruger), 'Verify' (mangler verificering) eller 'Main' (alt er udfyldt)
+  const [startSkaerm, setStartSkaerm] = useState(null);
 
   // Lytter på login-status. Kører hver gang nogen logger ind eller ud.
-  // Ved login tjekkes om brugeren har udfyldt onboarding, så nye brugere starter på profilen.
+  // Ved login tjekkes, hvor langt brugeren er nået: onboarding først, så verificering.
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
-      setProfileDone(null);
+      setStartSkaerm(null);
 
       if (currentUser) {
         try {
-          const snapshot = await get(ref(rtdb, 'users/' + currentUser.uid + '/onboarding'));
-          setProfileDone(snapshot.exists());
+          const snapshot = await get(ref(rtdb, 'users/' + currentUser.uid));
+          const data = snapshot.val() || {};
+          if (!data.onboarding) {
+            setStartSkaerm('ProfileSetup');
+          } else if (!data.verificering) {
+            // Verificering er obligatorisk - uden den kommer man ikke ind i appen
+            setStartSkaerm('Verify');
+          } else {
+            setStartSkaerm('Main');
+          }
         } catch (e) {
           // Kan vi ikke tjekke, sender vi brugeren til profilen for en sikkerheds skyld
-          setProfileDone(false);
+          setStartSkaerm('ProfileSetup');
         }
       }
     });
@@ -86,7 +97,7 @@ export default function App() {
   }, []);
 
   // Vis en loading-cirkel, mens vi tjekker profilen (mønster fra 05_firebase)
-  if (user && profileDone === null) {
+  if (user && startSkaerm === null) {
     return (
       <View style={GlobalStyle.container}>
         <ActivityIndicator />
@@ -96,13 +107,15 @@ export default function App() {
 
   return (
     <NavigationContainer>
-      {/* initialRouteName bestemmer startskærmen: ny bruger -> profil, eksisterende -> menuen med Find roomie */}
-      <Stack.Navigator initialRouteName={user ? (profileDone ? 'Main' : 'ProfileSetup') : 'Login'}>
+      {/* initialRouteName bestemmer startskærmen ud fra, hvor langt brugeren er nået */}
+      <Stack.Navigator initialRouteName={user ? startSkaerm : 'Login'}>
         {user ? (
           <>
             <Stack.Screen name="Main" component={MainTabs} options={{ headerShown: false }} />
             <Stack.Screen name="ProfileSetup" component={ProfileSetupScreen} options={{ title: 'Min profil' }} />
             <Stack.Screen name="Onboarding" component={OnboardingScreen} options={{ title: 'Om dig som roomie' }} />
+            <Stack.Screen name="Verify" component={VerifyScreen} options={{ title: 'Bekræft identitet' }} />
+            <Stack.Screen name="MitId" component={MitIdScreen} options={{ title: 'MitID (demo)' }} />
             <Stack.Screen name="AiBio" component={AiBioScreen} options={{ title: 'Skriv bio med AI' }} />
             <Stack.Screen name="Bio" component={BioScreen} options={{ title: 'Min bio' }} />
             <Stack.Screen name="Camera" component={CameraScreen} options={{ title: 'Tag billede' }} />

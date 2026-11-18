@@ -9,8 +9,12 @@ import { GlobalStyle } from '../styles/GlobalStyle';
 // Først tjekker den om appen har tilladelse/adgang til kameret, og hvis ikke, så giver den brugeren mulighed for at gøre det via en knap
 // Brugeren bliver herefter vist en skærm, lig den man tilgår når man vil tage et normalt billede med sin mobil
 // Man har mulighed for at skifte mellem for- og bagkamera samt at flippe billedet.
-export default function CameraScreen({ navigation }) {
-  const [facing, setFacing] = useState('front');
+// Kameraet bruges både til profilbillede og til pasbillede ved verificering:
+// retur = den skærm, billedet skal sendes tilbage til (standard er profilen)
+// facing = hvilket kamera der starter (bagkamera til pas, frontkamera til profilbillede)
+export default function CameraScreen({ navigation, route }) {
+  const retur = route.params?.retur || 'ProfileSetup';
+  const [facing, setFacing] = useState(route.params?.facing || 'front');
   const [permission, requestPermission] = useCameraPermissions();
   const [loading, setLoading] = useState(false);
   const cameraRef = useRef(null);
@@ -35,7 +39,9 @@ export default function CameraScreen({ navigation }) {
     try {
       setLoading(true);
       const result = await cameraRef.current.takePictureAsync({ quality: 0.2 });
-      navigation.navigate('ProfileSetup', { photoUri: result.uri });
+      // popTo går tilbage til den skærm, der åbnede kameraet, i stedet for at lægge en ny oven på.
+      // merge: true beholder skærmens andre params (fx fraMenu)
+      navigation.popTo(retur, { photoUri: result.uri }, { merge: true });
     } catch (err) {
       console.log('Snap error:', err);
     } finally {
