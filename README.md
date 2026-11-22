@@ -43,7 +43,7 @@ npm install
 https://youtube.com/shorts/9o_0zdPIBX8?feature=share
 
 - Hvis man vil se den mere dybdegående version, så har vi linket til den her(ca. 4 minutter)
-https://youtu.be/oWY1EN61m3E
+https://youtu.be/m9Tk5MhHih4
 
 
 
