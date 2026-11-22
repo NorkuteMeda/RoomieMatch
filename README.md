@@ -1,4 +1,4 @@
-# Roomie Swipe
+# RoomieMatch
 
 Ideen er en  app til at finde roomies. Du opretter en profil og swiper dig igennem andre profiler. Til sidst kan du se dine matches i en liste.
 
