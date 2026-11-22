@@ -27,6 +27,7 @@ npm install
 - AiBioScreen: Meda 
 - ProfileMenuScreen: Meda
 - BioScreen: Mads
+- MitID Verificering
 
 ## Funktionaliteter
 - Login og database: oprettelse, login og profiler gemt i RealTime database i Firebase: Mads
@@ -38,12 +39,12 @@ npm install
 
 
 ## Demovideo
-- For at se videoen skal du trykke på "View raw" og derefter downloade videoen. 
-(Der er åbenbart ikke lyd på videoen, når den er uploadet gennem Github. Hvis man vil have lyde på skal man derfor downloade versionen uploaded med afleveringen til canvas.)
-https://github.com/NorkuteMeda/Roomie-Swipe/blob/main/RoomieSwipe%20app%20gennemgang.mp4
+- Nedenfor har vi linket til en 1,5 minuts video gennemgang af RoomieMatch appen gennem ExpoGo
+https://youtube.com/shorts/9o_0zdPIBX8?feature=share
 
-- Hvis man ikke kan få lyden til at virke på den ovenstående video, så har vi også lavet en uden lyd, som bare er en ren gennemgang af appen, uden forklaring og beskrivelse undervejs: 
-https://github.com/NorkuteMeda/Roomie-Swipe/blob/main/App%20gennemgang%20uden%20lyd.mp4
+- Hvis man vil se den mere dybdegående version, så har vi linket til den her(ca. 4 minutter)
+https://youtu.be/oWY1EN61m3E
+
 
 
 
