@@ -13,13 +13,11 @@ npm install
 ```
 4. Scan QR-koden med Expo Go 
 
-## Skærme fra G1
+## Skærme
 - Login
 - Opret profil
 - Swipe
 - Matches
-
-## Nye skærme i G2
 - SignUpScreen: Emil 
 - CameraScreen: Emil 
 - MapScreen: Nikola 
