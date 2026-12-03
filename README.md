@@ -4,22 +4,22 @@ Ideen er en  app til at finde roomies. Du opretter en profil og swiper dig igenn
 
 ## Sådan starter du appen
 
-1. Download/klon projektet
+1. Download projektet
 2. Åbn en terminal i mappen og kør:
 
-3. Start appen:
-```
+3. Download node_modules:
 npm install
-```
-4. Scan QR-koden med Expo Go 
 
-## Skærme fra G1
+4. Start appen:
+npx expo start -c
+
+5. Scan QR-koden og gå til Expo Go 
+
+## Skærme
 - Login
 - Opret profil
 - Swipe
 - Matches
-
-## Nye skærme i G2
 - SignUpScreen: Emil 
 - CameraScreen: Emil 
 - MapScreen: Nikola 
